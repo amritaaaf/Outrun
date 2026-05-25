@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outrun — 21 Days. 12 Seconds.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Poppins:ital,wght@0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { cursor: none !important; }
+
+:root {
+  --track: #B22222;
+  --track-dark: #8B0000;
+  --bg: #0F0F0F;
+  --runner: #E8570A;
+  --ghost: rgba(184,196,204,0.55);
+  --ghost-stroke: rgba(184,196,204,0.7);
+  --white: #FFFFFF;
+  --cream: #F5F0E8;
+  --aqi-good: #27AE60;
+  --aqi-mod: #E67E22;
+  --aqi-bad: #C0392B;play
+  --haze: rgba(200,184,154,0);
+  --mono: 'DM Mono', monospace;
+  --display: 'Barlow Condensed', sans-serif;
+  --serif: 'Poppins', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--mono);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+#hero {
+  height: 100vh;
+  background: var(--track);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hero-haze {
+  position: absolute;
+  inset: 0;
+  background: rgba(200,184,154,0);
+  transition: background 0.3s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-track-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(85vw, 420px);
+  opacity: 0.18;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  animation: fadeUp 1s 0.2s both;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(88px, 22vw, 220px);
+  font-weight: 900;
+  line-height: 0.85;
+  color: var(--white);
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.4s both;
+}
+
+.hero-subtitle {
+  font-family: var(--serif);
+
+  font-weight: 400;
+  font-size: clamp(18px, 3vw, 28px);
+  color: rgba(255,255,255,0.8);
+  margin-top: 18px;
+  letter-spacing: 0.5px;
+  animation: fadeUp 1s 0.6s both;
+}
+
+.hero-sub2 {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 12px;
+  letter-spacing: 1px;
+  animation: fadeUp 1s 0.7s both;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  z-index: 3;
+  animation: fadeUp 1s 1.2s both, bob 2s 2s infinite;
+}
+
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── INTRO PAGE ── */
+#intro-page {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-grid {
+  max-width: 900px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+@media(max-width:700px) { .intro-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+.intro-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--track);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.intro-heading {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 56px);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 28px;
+}
+
+.intro-heading em {
+
+  color: rgba(255,255,255,0.5);
+}
+
+.intro-body {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.9;
+  margin-bottom: 40px;
+}
+
+.intro-stat-block { display: flex; flex-direction: column; gap: 2px; }
+
+.intro-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.intro-stat-num {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--track);
+  letter-spacing: -1px;
+  line-height: 1;
+  min-width: 80px;
+}
+
+.intro-stat-desc {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════
+   ── CALCULATOR ──
+══════════════════════════════════════ */
+#calculator {
+  background: #0d0d0d;
+  padding: 80px 24px 96px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.calc-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.calc-heading {
+  font-family: var(--display);
+  font-size: clamp(64px, 14vw, 130px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.85;
+  margin-bottom: 16px;
+  letter-spacing: -2px;
+}
+
+.calc-subhead {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 22px);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 52px;
+  line-height: 1.5;
+}
+
+/* ── Row 1: Pace + Distance ── */
+.calc-row-1 {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media(max-width:540px) { .calc-row-1 { grid-template-columns: 1fr; } }
+
+/* ── Row 2: AQI + indicator + button ── */
+.calc-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+@media(max-width:540px) { .calc-row-2 { grid-template-columns: 1fr; } }
+
+.calc-field-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* Shared input / select styling */
+.calc-input-box,
+.calc-select-box {
+  width: 100%;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  padding: 20px 22px 18px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  border-radius: 0;
+  display: block;
+  line-height: 1;
+}
+
+.calc-input-box::placeholder {
+  color: rgba(255,255,255,0.15);
+}
+
+.calc-input-box:focus,
+.calc-select-box:focus {
+  border-color: rgba(255,255,255,0.28);
+  background: #0f0f0f;
+}
+
+.calc-select-box {
+  cursor: pointer;
+  padding-right: 14px;
+}
+
+.calc-select-box option {
+  background: #1a1a1a;
+  font-size: 18px;
+  font-family: sans-serif;
+}
+
+/* AQI indicator box */
+.calc-aqi-indicator {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aqi-ind-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  flex-shrink: 0;
+  transition: background 0.4s;
+}
+
+.aqi-ind-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.aqi-ind-dash {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.22);
+  line-height: 1;
+  letter-spacing: 0;
+  transition: color 0.4s;
+}
+
+.aqi-ind-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.22);
+  transition: color 0.4s;
+}
+
+/* Calculate button */
+.calc-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--track);
+  border: none;
+  padding: 0 32px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.calc-btn:hover { background: #c42828; }
+.calc-btn:active { transform: scale(0.97); }
+
+/* ── Result card ── */
+.calc-result {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+  margin-top: 12px;
+}
+
+.calc-result.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.result-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 4px solid var(--track);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-headline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(15px, 2vw, 19px);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.result-big {
+  font-family: var(--display);
+  font-size: clamp(72px, 14vw, 120px);
+  font-weight: 900;
+  color: var(--track);
+  line-height: 0.85;
+  letter-spacing: -3px;
+  margin-bottom: 6px;
+}
+
+.result-unit {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.28);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.result-breakdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media(max-width:500px) { .result-breakdown { grid-template-columns: 1fr 1fr; } }
+
+.result-mini {
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.result-mini-num {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(255,179,71,0.9);
+  letter-spacing: -0.5px;
+}
+
+.result-mini-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.28);
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+/* AQI context strip */
+.result-aqi-strip {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.aqi-strip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.aqi-strip-context {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+/* ── RACE SECTION ── */
+#race {
+  background: var(--track);
+  position: relative;
+  min-height: 2200px;
+}
+
+.race-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 500px;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+}
+
+@media(max-width:700px) {
+  .race-sticky { grid-template-columns: 1fr; }
+  .race-sidebar { display: none; }
+}
+
+.race-canvas-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.race-haze {
+  position: absolute;
+  inset: 0;
+  background: rgba(200,184,154,0);
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.8s;
+}
+
+.track-svg-race {
+  width: min(62vh, 360px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HUD ── */
+.hud {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hud-card {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  padding: 8px 14px;
+  min-width: 100px;
+}
+
+.hud-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.hud-val {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.hud-val.time { color: #FFB347; }
+
+.aqi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.aqi-pip {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--aqi-good);
+  transition: background 0.8s;
+  flex-shrink: 0;
+}
+
+/* ── GAP INDICATOR ── */
+.gap-indicator {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.gap-indicator.visible { opacity: 1; }
+
+.gap-line-vis {
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(255,179,71,0), rgba(255,179,71,0.6), rgba(255,179,71,0));
+  transition: height 0.8s ease;
+  height: 0px;
+}
+
+.gap-label-val {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFB347;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.gap-label-unit {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: rgba(255,179,71,0.5);
+  text-transform: uppercase;
+}
+
+/* ── SIDEBAR ── */
+.race-sidebar {
+  background: rgba(0,0,0,0.45);
+  border-left: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 24px;
+  gap: 24px;
+  z-index: 5;
+}
+
+.annotation-card {
+  border-left: 2px solid rgba(255,255,255,0.25);
+  padding: 12px 16px;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.annotation-card.visible { opacity: 1; transform: translateX(0); }
+
+.ann-day-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ann-body {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+}
+
+.sparkline-wrap { opacity: 0; transition: opacity 0.8s; }
+.sparkline-wrap.visible { opacity: 1; }
+
+.spark-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-track {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.prog-day {
+  height: 3px;
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+
+.prog-day.done { background: rgba(255,255,255,0.7); }
+.prog-day.current { background: #FFB347; }
+
+/* ── SUMMARY ── */
+#summary {
+  background: var(--bg);
+  padding: 80px 24px 0;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.summary-header {
+  font-family: var(--display);
+  font-size: clamp(56px, 12vw, 110px);
+  font-weight: 900;
+  color:#B22222;
+  line-height: 0.85;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.summary-intro {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 56px;
+  border-left: 2px solid #B22222;
+  padding-left: 20px;
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 56px;
+}
+
+@media(max-width:520px) { .breakdown-grid { grid-template-columns: 1fr; } }
+
+.breakdown-cell {
+  background: #1A1A1A;
+  padding: 24px 20px;
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.breakdown-cell:hover { border-left-color:#B22222; background: #222; }
+
+.bc-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.bc-system {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.bc-seconds {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #FFB347;
+  margin-bottom: 8px;
+}
+
+.bc-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+}
+
+.bc-expand {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(255,200,100,0.85);
+  line-height: 1.7;
+  margin-top: 12px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.4s;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 0;
+}
+
+.breakdown-cell.expanded .bc-expand { max-height: 200px; opacity: 1; padding-top: 12px; }
+
+.bc-toggle {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  margin-top: 10px;
+  transition: color 0.2s;
+}
+
+.breakdown-cell:hover .bc-toggle { color: rgba(255,179,71,0.6); }
+
+.total-bar {
+  background: #1A1A1A;
+  padding: 28px 24px;
+  margin-bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.total-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+}
+
+.total-val {
+  font-family: var(--display);
+  font-size: 64px;
+  font-weight: 900;
+  color:#B22222;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.citation {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  line-height: 1.8;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 24px;
+}
+
+.footer-cta { margin-top: 48px; text-align: center; padding-bottom: 0; }
+
+.btn-restart {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 14px 32px;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-restart:hover { background: var(--runner); border-color: var(--runner); }
+
+/* ── SHARE SECTION ── */
+#share-section {
+  background: var(--bg);
+  padding: 80px 24px 100px;
+  max-width: 760px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.share-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--track);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.share-heading {
+  font-family: var(--display);
+  font-size: clamp(36px, 7vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.9;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.share-subhead {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 40px;
+}
+
+.impact-card {
+  background: #0F0F0F;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s;
+  cursor: none;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.impact-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(178,34,34,0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.impact-card:hover::before { opacity: 1; }
+.impact-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(178,34,34,0.3); }
+
+.card-logo { font-family: var(--display); font-size: 11px; font-weight: 800; letter-spacing: 6px; color: rgba(255,255,255,0.25); text-transform: uppercase; margin-bottom: 36px; }
+
+.card-stat {
+  font-family: var(--display);
+  font-size: clamp(64px, 14vw, 96px);
+  font-weight: 900;
+  color: var(--track);
+  line-height: 0.85;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+
+.impact-card:hover .card-stat { color: #D32F2F; }
+
+.card-unit { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; }
+
+.card-message { font-family: var(--serif); font-style: italic; font-size: 20px; color: rgba(255,255,255,0.75); line-height: 1.5; margin-bottom: 32px; }
+
+.card-url { font-family: var(--mono); font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+
+.impact-card::after {
+  content: '';
+  position: absolute;
+  top: -100%; left: -60%;
+  width: 40%; height: 300%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.06) 50%, transparent 80%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.impact-card:hover::after { left: 140%; }
+
+.share-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 12px 20px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.btn-share:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.4); }
+.btn-share:active { transform: scale(0.97); }
+.btn-share.primary { background: var(--track); border-color: var(--track); }
+.btn-share.primary:hover { background: #c22828; border-color: #c22828; }
+
+.share-note { font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.2); margin-top: 20px; line-height: 1.6; }
+
+/* ── AUDIO TOGGLE ── */
+#audio-toggle {
+  position: fixed;
+  top: 20px; right: 24px;
+  z-index: 99998;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+}
+#audio-toggle:hover { background: rgba(0,0,0,0.8); border-color: rgba(255,255,255,0.3); }
+#audio-toggle .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: background 0.3s; }
+#audio-toggle.audio-on .pulse-dot { background: #FFB347; animation: audioPulse 1s infinite; }
+@keyframes audioPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.7} }
+
+/* ── PARTICLE CANVAS ── */
+#particleCanvas { position: absolute; inset: 0; pointer-events: none; z-index: 3; width: 100%; height: 100%; }
+
+/* ── X-RAY HUD ── */
+#xray-hud {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  background: rgba(0,0,0,0.82);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-right: none;
+  padding: 16px 14px;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(6px);
+}
+#xray-hud.visible { opacity: 1; }
+
+.xray-title { font-family: var(--mono); font-size: 8px; letter-spacing: 3px; color: rgba(255,255,255,0.3); text-transform: uppercase; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px; }
+.xray-row { margin-bottom: 10px; }
+.xray-label { font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px; color: rgba(255,255,255,0.35); text-transform: uppercase; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.xray-label span { color: rgba(255,179,71,0.9); }
+.xray-bar-bg { height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+.xray-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease, background 0.6s; }
+.xray-svg { width: 100%; margin-top: 10px; opacity: 0.7; }
+
+/* ── SPARKLINE TOOLTIP ── */
+#spark-tooltip {
+  position: absolute;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--white);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+  z-index: 50;
+  letter-spacing: 1px;
+}
+#spark-tooltip.show { opacity: 1; }
+#sparkSvg { cursor: crosshair; }
+
+/* ══════════════════════════════════════
+   ── PERSONALIZER ──
+══════════════════════════════════════ */
+#personalizer {
+  background: #0d0d0d;
+  padding: 80px 24px 96px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.pers-inner {
+  max-width: 760px;
+  margin: 0 auto;
+transform: translateY(-80px); /* Adjust -50px to -80px if you want it even higher */
+  position: relative;
+}
+
+.pers-heading {
+  font-family: var(--display);
+  font-size: clamp(40px, 10vw, 90px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.85;
+  margin-bottom: 16px;
+  letter-spacing: -2px;
+}
+
+.pers-subhead {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 22px);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 52px;
+  line-height: 1.5;
+}
+
+.pers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  cursor:text;
+  margin-bottom: 12px;
+}
+
+@media(max-width:540px) { .pers-grid { grid-template-columns: 1fr; } }
+
+.pers-field-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.pers-field-label span {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.pers-slider-wrap {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 22px 24px 26px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.pers-slider-wrap:focus-within {
+  border-color: rgba(255,255,255,0.22);
+}
+
+/* Custom range slider */
+.pers-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  outline: none;
+  cursor: none;
+  position: relative;
+  z-index: 2;
+}
+
+.pers-slider-track {
+  position: relative;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: -14px;
+}
+
+.pers-slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--track);
+  pointer-events: none;
+  transition: width 0.05s linear;
+}
+
+.pers-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--track);
+  cursor: pointer;
+  margin-top: -8px;
+  box-shadow: 0 0 0 0 rgba(178,34,34,0);
+  transition: box-shadow 0.2s, transform 0.15s;
+  position: relative;
+  z-index: 3;
+}
+
+.pers-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--track);
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(178,34,34,0);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.pers-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+.pers-slider:active::-webkit-slider-thumb,
+.pers-slider:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(178,34,34,0.18);
+  transform: scale(1.12);
+}
+
+.pers-slider:active::-moz-range-thumb,
+.pers-slider:hover::-moz-range-thumb {
+  box-shadow: 0 0 0 6px rgba(178,34,34,0.18);
+  transform: scale(1.12);
+}
+
+.pers-range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.2);
+}
+
+.pers-select-box {
+  width: 100%;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  padding: 20px 22px 18px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  border-radius: 0;
+  display: block;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pers-select-box:focus {
+  border-color: rgba(255,255,255,0.28);
+  background: #0f0f0f;
+}
+
+.pers-select-box option {
+  background: #1a1a1a;
+  font-size: 18px;
+  font-family: sans-serif;
+}
+
+/* Result panel */
+.pers-result {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 4px solid var(--track);
+  padding: 40px 36px;
+  margin-top: 12px;
+}
+
+.pers-result-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(15px, 2vw, 19px);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 12px;
+}
+
+.pers-result-big {
+  font-family: var(--display);
+  font-size: clamp(72px, 14vw, 120px);
+  font-weight: 900;
+  color: var(--track);
+  line-height: 0.85;
+  letter-spacing: -3px;
+  margin-bottom: 6px;
+  transition: color 0.4s;
+}
+
+.pers-result-unit {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.28);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.pers-result-desc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 20px;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--white);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 9999;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<button id="audio-toggle" onclick="toggleAudio()" title="Toggle atmospheric audio">
+  <span class="pulse-dot"></span>
+  <span id="audio-label">Sound Off</span>
+</button>
+
+<div id="custom-cursor" style="position:fixed;top:0;left:0;width:120px;height:120px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.07s ease;will-change:left,top;">
+  <img src="cursor.png" style="width:100%; height:100%; object-fit:contain;" alt="cursor">
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-haze" id="heroHaze"></div>
+  <svg class="hero-track-svg" viewBox="0 0 280 500" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="10" width="240" height="480" rx="120" fill="none" stroke="white" stroke-width="1.5"/>
+    <rect x="38" y="28" width="204" height="444" rx="102" fill="none" stroke="white" stroke-width="1.5"/>
+    <rect x="56" y="46" width="168" height="408" rx="84" fill="none" stroke="white" stroke-width="1.5"/>
+    <rect x="74" y="64" width="132" height="372" rx="66" fill="none" stroke="white" stroke-width="1.5"/>
+    <rect x="92" y="82" width="96" height="336" rx="48" fill="none" stroke="white" stroke-width="1.5"/>
+    <rect x="110" y="100" width="60" height="300" rx="30" fill="none" stroke="white" stroke-width="1.5"/>
+    <line x1="20" y1="250" x2="56" y2="250" stroke="white" stroke-width="1"/>
+    <line x1="224" y1="250" x2="260" y2="250" stroke="white" stroke-width="1"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">A data story about air &amp; athletic performance</div>
+    <div class="hero-title">OUTRUN</div>
+    <div class="hero-subtitle">21 days of bad air. 12 seconds slower.</div>
+    <div class="hero-sub2">Based on Cusick, Rowland &amp; DeFelice (2023) — Scientific Reports</div>
+  </div>
+  <div class="scroll-cue">↓ Scroll to race</div>
+</section>
+
+
+<!-- ── INTRO PAGE ── -->
+<section id="intro-page">
+  <div class="intro-grid">
+    <div class="intro-left">
+      <div class="intro-label">The Science</div>
+      <h2 class="intro-heading">Air you can't<br>see is stealing<br><em>your finish time.</em></h2>
+      <p class="intro-body">
+        A landmark 2023 study tracked 334 collegiate male athletes across 46 US universities
+        over four years. The finding: even "moderate" air quality — well within EPA safety limits —
+        erodes athletic performance measurably and cumulatively over 21 days before race day.
+        <br><br>
+        You don't feel it happening. The clock does.
+      </p>
+    </div>
+    <div class="intro-right">
+      <div class="intro-stat-block">
+        <div class="intro-stat">
+          <div class="intro-stat-num">334</div>
+          <div class="intro-stat-desc">collegiate male athletes tracked<br>across 46 US universities</div>
+        </div>
+        <div class="intro-stat">
+          <div class="intro-stat-num">21</div>
+          <div class="intro-stat-desc">days of pre-race air quality<br>that predict your performance</div>
+        </div>
+        <div class="intro-stat">
+          <div class="intro-stat-num">12.8</div>
+          <div class="intro-stat-desc">seconds lost in a 5K at PM2.5<br>10.0 vs 5.0 μg/m³</div>
+        </div>
+        <div class="intro-stat">
+          <div class="intro-stat-num">2%</div>
+          <div class="intro-stat-desc">drop in VO₂ max efficiency<br>from sustained PM2.5 exposure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── RACE ── -->
+<section id="race">
+  <div class="race-sticky" id="raceSticky">
+    <div class="race-canvas-wrap">
+      <div class="race-haze" id="raceHaze"></div>
+      <canvas id="particleCanvas"></canvas>
+
+      <!-- HUD -->
+      <div class="hud">
+        <div class="hud-card">
+          <div class="hud-label">Day</div>
+          <div class="hud-val" id="hudDay">01</div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Performance</div>
+          <div class="hud-val aqi-badge">
+            <span class="aqi-pip" id="aqiPip"></span>
+            <span id="aqiLabel" style="font-family:var(--mono);font-size:13px;letter-spacing:1px">Good</span>
+          </div>
+        </div>
+        <div class="hud-card">
+          <div class="hud-label">Time lost</div>
+          <div class="hud-val time" id="hudTime">+0.0s</div>
+        </div>
+      </div>
+
+      <!-- Gap indicator -->
+      <div class="gap-indicator" id="gapIndicator">
+        <div class="gap-label-val" id="gapMeters">—</div>
+        <div class="gap-label-unit">gap</div>
+        <div class="gap-line-vis" id="gapLineVis"></div>
+      </div>
+
+      <!-- X-Ray HUD -->
+      <div id="xray-hud">
+        <div class="xray-title">Live Physiology</div>
+        <div class="xray-row">
+          <div class="xray-label">VO₂ Max Efficiency <span id="xray-vo2-val">98%</span></div>
+          <div class="xray-bar-bg"><div class="xray-bar-fill" id="xray-vo2" style="width:98%;background:#27AE60"></div></div>
+        </div>
+        <div class="xray-row">
+          <div class="xray-label">Lactate Clearance <span id="xray-lact-val">95%</span></div>
+          <div class="xray-bar-bg"><div class="xray-bar-fill" id="xray-lact" style="width:95%;background:#27AE60"></div></div>
+        </div>
+        <div class="xray-row">
+          <div class="xray-label">Arterial Stiffness <span id="xray-art-val">Low</span></div>
+          <div class="xray-bar-bg"><div class="xray-bar-fill" id="xray-art" style="width:10%;background:#27AE60"></div></div>
+        </div>
+        <div class="xray-row">
+          <div class="xray-label">Heart Rate <span id="xray-hr-val">158 bpm</span></div>
+          <div class="xray-bar-bg"><div class="xray-bar-fill" id="xray-hr" style="width:60%;background:#FAC775"></div></div>
+        </div>
+
+      </div>
+
+      <!-- Track SVG -->
+      <svg class="track-svg-race" id="trackSvg" viewBox="0 0 280 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="ghostFilter" x="-20%" y="-20%" width="140%" height="140%">
+            <feColorMatrix type="saturate" values="0.1" result="desat"/>
+            <feComponentTransfer in="desat"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+          </filter>
+          <filter id="trailFilter" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="blur" in2="SourceGraphic" operator="over"/>
+          </filter>
+          <path id="ghostLanePath" d="M 170,130 L 170,390 A 30,30 0 0 1 110,390 L 110,130 A 30,30 0 0 1 170,130 Z" fill="none" stroke="none"/>
+          <path id="mainLanePath"  d="M 170,130 L 170,390 A 30,30 0 0 1 110,390 L 110,130 A 30,30 0 0 1 170,130 Z" fill="none" stroke="none"/>
+        </defs>
+        <rect x="20" y="10" width="240" height="500" rx="120" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <rect x="38" y="28" width="204" height="464" rx="102" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        <rect x="56" y="46" width="168" height="428" rx="84" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <rect x="74" y="64" width="132" height="392" rx="66" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <rect x="92" y="82" width="96" height="356" rx="48" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        <rect x="110" y="100" width="60" height="320" rx="30" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="165" y1="130" x2="270" y2="130" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="217" y="145" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="'DM Mono',monospace" font-size="8" letter-spacing="2">FINISH</text>
+        <line id="gapLine" x1="140" y1="430" x2="140" y2="430" stroke="rgba(255,179,71,0)" stroke-width="1" stroke-dasharray="3 4"/>
+        <g id="ghostTrail" opacity="0">
+          <circle id="trailDot1" cx="140" cy="260" r="8" fill="rgba(184,196,204,0.08)"/>
+          <circle id="trailDot2" cx="140" cy="260" r="5" fill="rgba(184,196,204,0.06)"/>
+          <circle id="trailDot3" cx="140" cy="260" r="3" fill="rgba(184,196,204,0.04)"/>
+        </g>
+        <g id="ghostRunner" transform="translate(140,260) rotate(0)">
+          <image href="runner.png" x="-28" y="-20" width="40" height="40" transform="rotate(90)" style="opacity:0.45;"/>
+        </g>
+        <g id="mainRunner" transform="translate(140,260) rotate(0)" onmouseenter="showXray(true)" onmouseleave="showXray(false)" style="cursor:none">
+          <image href="runner.png" x="-28" y="-20" width="40" height="40" transform="rotate(90)"/>
+          <circle cx="0" cy="0" r="28" fill="transparent"/>
+        </g>
+      </svg>
+
+      <div class="progress-track" id="progressTrack"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="race-sidebar" id="sidebar">
+      <div class="annotation-card" id="annCard">
+        <div class="ann-day-label" id="annDay">Day 1</div>
+        <div class="ann-body" id="annText">The race begins. Clean air. Full lungs. The ghost and runner are identical.</div>
+      </div>
+
+      <div class="sparkline-wrap" id="sparkWrap">
+        <div class="spark-label">PM2.5 exposure (μg/m³) — click to jump to day</div>
+        <div style="position:relative;">
+          <svg id="sparkSvg" viewBox="0 0 220 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="220" height="80" fill="transparent"/>
+            <line x1="0" y1="70" x2="220" y2="70" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+            <text x="0" y="78" fill="rgba(255,255,255,0.2)" font-size="7" font-family="'DM Mono',monospace">Day 1</text>
+            <text x="185" y="78" fill="rgba(255,255,255,0.2)" font-size="7" font-family="'DM Mono',monospace">Day 21</text>
+            <line x1="0" y1="55" x2="220" y2="55" stroke="rgba(255,179,71,0.2)" stroke-width="0.5" stroke-dasharray="3 3"/>
+            <text x="160" y="52" fill="rgba(255,179,71,0.4)" font-size="7" font-family="'DM Mono',monospace">7.5 μg/m³</text>
+            <polyline id="sparkLine" points="0,65" fill="none" stroke="#FAC775" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle id="sparkDot" cx="0" cy="65" r="3" fill="#FAC775"/>
+            <line id="sparkNow" x1="0" y1="0" x2="0" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+            <line id="sparkHoverLine" x1="0" y1="0" x2="0" y2="70" stroke="rgba(255,255,255,0)" stroke-width="0.5" stroke-dasharray="2 2"/>
+            <circle id="sparkHoverDot" cx="0" cy="0" r="4" fill="rgba(255,255,255,0)" stroke="rgba(255,255,255,0)" stroke-width="1"/>
+          </svg>
+          <div id="spark-tooltip"></div>
+        </div>
+      </div>
+
+      <div style="font-size:15px;color:rgba(255,255,255,0.2);line-height:1.7;letter-spacing:0.3px;">
+        You are watching one athlete race against who they could have been.<br>
+        <span style="color:rgba(184,196,204,0.6)">Solid runner</span> = You now. <span style="color:rgba(184,196,204,0.6)">Faded runner</span> = Your potential.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SUMMARY ── -->
+<section id="summary">
+  <div class="summary-header">12 Seconds<br>Explained</div>
+  <div class="summary-intro">
+    Training and competing at elevated PM2.5 — even within EPA "good-to-moderate" classifications — was associated with a 12.8-second increase in 5km race time. The effect builds across all 21 days prior to race day.
+  </div>
+
+  <div class="breakdown-grid">
+    <div class="breakdown-cell" onclick="toggleBreakdown(this)">
+      <div class="bc-label">System 01</div>
+      <div class="bc-system">Pulmonary</div>
+      <div class="bc-seconds">~3.5 sec</div>
+      <div class="bc-desc">Particulate matter embeds in airway walls. VO₂ max efficiency drops ~2%. Oxygen delivery to muscles diminishes imperceptibly at first.</div>
+      <div class="bc-expand">PM2.5 particles lodge deep in bronchiole tissue, triggering localized inflammation. The alveolar surface area available for gas exchange shrinks. Your blood carries measurably less oxygen per breath — and your aerobic ceiling drops before you notice.</div>
+      <div class="bc-toggle">↓ tap to expand</div>
+    </div>
+    <div class="breakdown-cell" onclick="toggleBreakdown(this)">
+      <div class="bc-label">System 02</div>
+      <div class="bc-system">Cardiovascular</div>
+      <div class="bc-seconds">~3.2 sec</div>
+      <div class="bc-desc">Heart rate variability declines under chronic PM2.5 exposure. The heart works harder to move the same volume of oxygenated blood.</div>
+      <div class="bc-expand">Ultrafine particles enter the bloodstream through the lung barrier, increasing systemic inflammation and arterial stiffness. The autonomic nervous system's ability to regulate heart rhythm is impaired — HRV drops, and the heart must compensate with higher output for the same pace.</div>
+      <div class="bc-toggle">↓ tap to expand</div>
+    </div>
+    <div class="breakdown-cell" onclick="toggleBreakdown(this)">
+      <div class="bc-label">System 03</div>
+      <div class="bc-system">Muscular</div>
+      <div class="bc-seconds">~2.8 sec</div>
+      <div class="bc-desc">Oxidative stress accelerates. Lactic acid clears more slowly. Training adaptation is blunted — the body gains less from the same effort.</div>
+      <div class="bc-expand">PM2.5 particles increase systemic oxidative stress, generating reactive oxygen species that damage mitochondrial membranes. Mitochondrial efficiency falls, lactate threshold decreases, and the cellular adaptations from each training session are blunted. You train hard. The air erases the gains.</div>
+      <div class="bc-toggle">↓ tap to expand</div>
+    </div>
+    <div class="breakdown-cell" onclick="toggleBreakdown(this)">
+      <div class="bc-label">System 04</div>
+      <div class="bc-system">Recovery</div>
+      <div class="bc-seconds">~2.5 sec</div>
+      <div class="bc-desc">Sleep quality degrades under elevated ozone and PM2.5. Incomplete recovery compounds nightly. The debt accumulates across all 21 days.</div>
+      <div class="bc-expand">Airway inflammation disrupts sleep architecture — particularly deep slow-wave sleep, when growth hormone is released and muscle repair peaks. Night after night of compromised recovery compounds like interest. By race day, the body has never fully rebuilt from any training session in three weeks.</div>
+      <div class="bc-toggle">↓ tap to expand</div>
+    </div>
+  </div>
+
+  <div class="total-bar">
+    <div>
+      <div class="total-label">Total race time lost</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:4px;">PM2.5 at 10.0 vs 5.0 μg/m³ over 21 days</div>
+    </div>
+    <div class="total-val">+12.8s</div>
+  </div>
+
+  <div class="citation">
+    Cusick, R., Rowland, S.T. &amp; DeFelice, N. (2023). Impact of air pollution on running performance. <em>Scientific Reports</em>, 13, 1832. Dataset: 334 collegiate male athletes, 46 US universities, 2010–2014. Method: Distributed lag non-linear models (DLNM) — race time vs PM2.5 and ozone over 21 days pre-race.
+  </div>
+
+  
+<!-- ══════════════════════════════════════
+     ── PERSONALIZER ──
+══════════════════════════════════════ -->
+<section id="personalizer">
+  <div class="pers-inner">
+
+    <div class="pers-heading">PERSON&shy;ALIZER</div>
+    <div class="pers-subhead">Adjust baseline values to evaluate your cumulative environmental risk.</div>
+
+    <div class="pers-grid">
+      <!-- Age -->
+      <div>
+        <div class="pers-field-label">Age (years) <span id="persAgeVal">30</span></div>
+        <div class="pers-slider-wrap">
+          <div class="pers-slider-track">
+            <div class="pers-slider-fill" id="persAgeFill" style="width:29%"></div>
+          </div>
+          <input class="pers-slider" type="range" id="persAge" min="14" max="70" value="30"
+            oninput="updatePers()">
+          <div class="pers-range-labels"><span>14</span><span>70</span></div>
+        </div>
+      </div>
+
+      <!-- Training days -->
+      <div>
+        <div class="pers-field-label">Training (days/wk) <span id="persTrainVal">4</span></div>
+        <div class="pers-slider-wrap">
+          <div class="pers-slider-track">
+            <div class="pers-slider-fill" id="persTrainFill" style="width:50%"></div>
+          </div>
+          <input class="pers-slider" type="range" id="persTrain" min="1" max="7" value="4"
+            oninput="updatePers()">
+          <div class="pers-range-labels"><span>1</span><span>7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pers-grid">
+      <!-- Pollution level -->
+      <div>
+        <div class="pers-field-label">Pollution Exposure Level <span></span></div>
+        <select class="pers-select-box" id="persPollution" onchange="updatePers()">
+          <option value="low">Low Pollution</option>
+          <option value="moderate">Moderate</option>
+          <option value="high" selected>High Pollution</option>
+          <option value="hazardous">Hazardous</option>
+        </select>
+      </div>
+
+      <!-- Location preference -->
+      <div>
+        <div class="pers-field-label">Location Preference <span></span></div>
+        <select class="pers-select-box" id="persLocation" onchange="updatePers()">
+          <option value="indoor">Mostly Indoors</option>
+          <option value="mixed">Mixed</option>
+          <option value="outdoor" selected>Mostly Outdoors</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="pers-result" id="persResult">
+      <div class="pers-result-label">Calculated Cumulative Risk Profile</div>
+      <div class="pers-result-big" id="persScore">—</div>
+      <div class="pers-result-unit">Risk Index · Multiplier Units</div>
+      <div class="pers-result-desc" id="persDesc">Adjust the sliders above to calculate your profile.</div>
+    </div>
+
+    <div style="margin-top:16px;font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.16);line-height:1.9;letter-spacing:0.3px;">
+      * Risk index modelled from age-related VO₂ decline, training frequency exposure load, PM2.5 level, and outdoor exposure duration. Relative to a 25-year-old training 3 days/wk indoors in low-pollution conditions. Based on Cusick et al. (2023) methodology.
+"Illustrative risk model based on factors identified by Cusick et al. (2023) — not a clinically validated index."
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     ── CALCULATOR ──
+══════════════════════════════════════ -->
+<section id="calculator">
+  <div class="calc-inner">
+
+    <div class="calc-heading">YOUR<br>TIME LOST</div>
+    <div class="calc-subhead">Your pace. Your city's air. Your real cost.</div>
+
+    <!-- Row 1: Pace + Distance -->
+    <div class="calc-row-1">
+      <div>
+        <label class="calc-field-label">Your Pace (min:sec per km)</label>
+        <input
+          class="calc-input-box"
+          type="text"
+          id="calcPace"
+          placeholder="5:30"
+          maxlength="5"
+          oninput="onAqiInput()"
+        >
+      </div>
+      <div>
+        <label class="calc-field-label">Distance</label>
+        <select class="calc-select-box" id="calcDist">
+          <option value="5">5K</option>
+          <option value="10">10K</option>
+          <option value="21.1">Half</option>
+          <option value="42.2">Full</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Row 2: AQI input + indicator + button -->
+    <div class="calc-row-2">
+      <div>
+        <label class="calc-field-label">Your City's AQI (0 – 500)</label>
+        <input
+          class="calc-input-box"
+          type="number"
+          id="calcAqi"
+          placeholder="85"
+          min="0"
+          max="500"
+          oninput="onAqiInput()"
+        >
+      </div>
+
+      <!-- Live AQI indicator -->
+      <div>
+        <label class="calc-field-label">&nbsp;</label>
+        <div class="calc-aqi-indicator" id="aqiIndicatorBox">
+          <div class="aqi-ind-pip" id="aqiIndPip"></div>
+          <div class="aqi-ind-text">
+            <div class="aqi-ind-dash" id="aqiIndDash">—</div>
+            <div class="aqi-ind-label" id="aqiIndLabel">Enter AQI above</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculate button -->
+      <div style="display:flex;flex-direction:column;">
+        <label class="calc-field-label">&nbsp;</label>
+        <button class="calc-btn" onclick="runCalculator()">Calculate →</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="calc-result" id="calcResult">
+      <div class="result-card">
+        <div class="result-headline" id="resultHeadline">At your pace, bad air costs you —</div>
+        <div class="result-big" id="resultBig">—</div>
+        <div class="result-unit" id="resultUnit">seconds lost per race</div>
+
+        <div class="result-breakdown">
+          <div class="result-mini">
+            <div class="result-mini-num" id="resPulm">—</div>
+            <div class="result-mini-label">Pulmonary</div>
+          </div>
+          <div class="result-mini">
+            <div class="result-mini-num" id="resCardio">—</div>
+            <div class="result-mini-label">Cardiovascular</div>
+          </div>
+          <div class="result-mini">
+            <div class="result-mini-num" id="resMuscle">—</div>
+            <div class="result-mini-label">Muscular</div>
+          </div>
+          <div class="result-mini">
+            <div class="result-mini-num" id="resRecov">—</div>
+            <div class="result-mini-label">Recovery</div>
+          </div>
+        </div>
+
+        <!-- AQI context strip -->
+        <div class="result-aqi-strip" id="resultAqiStrip">
+          <div class="aqi-strip-badge" id="resultBadge" style="background:rgba(39,174,96,0.12);border:1px solid rgba(39,174,96,0.3);">
+            <span id="resultBadgePip" style="width:8px;height:8px;border-radius:50%;background:#27AE60;display:inline-block;"></span>
+            <span id="resultBadgeText" style="color:rgba(39,174,96,0.9);">Good</span>
+          </div>
+          <div class="aqi-strip-context" id="resultAqiContext">
+            AQI 0–50 · PM2.5 ≤12 μg/m³ · EPA classification: Good · Minimal health concern for athletes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.16);line-height:1.9;letter-spacing:0.3px;">
+      * AQI converted to PM2.5 via EPA breakpoint table. Time loss modelled from Cusick et al. (2023): 12.8s / 5K per 5.0→10.0 μg/m³ over 21 days. Scaled linearly by distance and proportionally by pace exposure time. Individual physiology varies.
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── SHARE SECTION ── -->
+<section id="share-section">
+  <div class="share-label">Share the finding</div>
+  <div class="share-heading">Your<br>Impact Card</div>
+  <div class="share-subhead">Take this with you. Share what the air is doing to your performance.</div>
+
+  <div class="impact-card" id="impactCard">
+    <div class="card-logo">OUTRUN — outrun.earth</div>
+    <div class="card-stat" id="cardStat">12.8</div>
+    <div class="card-unit">seconds lost · 5K race · 21 days bad air</div>
+    <div class="card-message" id="cardMessage">"Bad air cost me 12.8 seconds today.<br>The air you can't see is capping your potential."</div>
+    <div class="card-url">Learn more: outrun.earth · Cusick et al., Scientific Reports 2023</div>
+  </div>
+
+  <div class="share-actions">
+    <button class="btn-share primary" onclick="copyImpactText()">Copy Impact Text</button>
+    <button class="btn-share" onclick="shareToX()">Share on X</button>
+    <button class="btn-share" onclick="shareToStrava()">Share to Strava</button>
+  </div>
+
+  <div class="share-note" id="shareNote">
+    Card shows your personal stats if you used the pace calculator above, or the study's baseline 12.8s figure.
+  </div>
+</section>
+
+<div class="footer-cta" style="margin-top: 20px; padding-bottom: 60px;">
+  <button class="btn-restart" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Race again</button>
+</div>
+</section>
+
+
+
+<script>
+/* ════════════════════════════════════════
+   RACE DATA
+════════════════════════════════════════ */
+const DAYS_DATA = [
+  {d:1,  aqi:'Good',     color:'#27AE60', pm:3.2,  lost:0.0,  ann:{text:'The race begins. Clean air, full lungs. The ghost and runner are identical — the same person, the same potential.'}},
+  {d:2,  aqi:'Good',     color:'#27AE60', pm:3.8,  lost:0.3,  ann:{text:'Day 2. Still clean. PM2.5 well below the EPA threshold. The body recovers normally overnight.'}},
+  {d:3,  aqi:'Good',     color:'#27AE60', pm:4.1,  lost:0.6,  ann:{text:'A faint haze begins to tint the horizon. The sparkline ticks upward — barely perceptibly.'}},
+  {d:4,  aqi:'Good',     color:'#27AE60', pm:4.6,  lost:0.9,  ann:{text:'Still within EPA "Good" classification. The ghost runner is a half-step ahead. Invisible to the naked eye.'}},
+  {d:5,  aqi:'Good',     color:'#27AE60', pm:5.1,  lost:1.4,  ann:{text:'PM2.5 crosses 5.0 μg/m³. The study\'s critical threshold. The cumulative clock is now running.'}},
+  {d:6,  aqi:'Moderate', color:'#E67E22', pm:5.8,  lost:2.1,  ann:{text:'The AQI gauge shifts to Moderate. Airway walls absorb the first meaningful particulate load.'}},
+  {d:7,  aqi:'Moderate', color:'#E67E22', pm:6.4,  lost:2.8,  ann:{text:'VO₂ max efficiency is beginning to slip. The runner doesn\'t feel it yet — but the clock will.'}},
+  {d:8,  aqi:'Moderate', color:'#E67E22', pm:6.9,  lost:3.6,  ann:{text:'The gap becomes visible. One stride. The body gains less from the same training effort.'}},
+  {d:9,  aqi:'Moderate', color:'#E67E22', pm:7.2,  lost:4.4,  ann:{text:'"The lungs are still working. Just harder than they should be." — oxidative stress accumulates.'}},
+  {d:10, aqi:'Moderate', color:'#E67E22', pm:7.6,  lost:5.2,  ann:{text:'PM2.5 crosses the 7.5 μg/m³ research threshold. Heart rate variability declines measurably.'}},
+  {d:11, aqi:'Moderate', color:'#E67E22', pm:8.1,  lost:6.0,  ann:{text:'Six seconds. The gap is now visible to any spectator. Cardiovascular load is sustained above baseline.'}},
+  {d:12, aqi:'Moderate', color:'#E67E22', pm:8.5,  lost:6.7,  ann:{text:'Lactic acid clears more slowly. Recovery was incomplete last night — and the night before.'}},
+  {d:13, aqi:'Moderate', color:'#E67E22', pm:8.8,  lost:7.4,  ann:{text:'Sleep quality degrades. The body is paying a nightly tax it cannot afford. Debt compounds.'}},
+  {d:14, aqi:'Moderate', color:'#E67E22', pm:9.1,  lost:8.0,  ann:{text:'Two weeks of exposure. The ghost is two strides ahead. The counter reads −8.0 seconds.'}},
+  {d:15, aqi:'Dip',      color:'#C0392B', pm:9.4,  lost:8.6,  ann:{text:'AQI turns red. The haze is now visible on the track surface — not metaphor, but measure.'}},
+  {d:16, aqi:'Dip',      color:'#C0392B', pm:9.7,  lost:9.2,  ann:{text:'Muscular fatigue compounds. Three systems — pulmonary, cardiovascular, muscular — all degraded.'}},
+  {d:17, aqi:'Dip',      color:'#C0392B', pm:9.9,  lost:9.7,  ann:{text:'Cognitive load elevated. The runner is managing effort they should not need to manage.'}},
+  {d:18, aqi:'Dip',      color:'#C0392B', pm:10.2, lost:10.3, ann:{text:'10 μg/m³ sustained. The body has been paying interest for 18 days. It cannot recover before race day.'}},
+  {d:19, aqi:'Dip',      color:'#C0392B', pm:10.5, lost:10.8, ann:{text:'Three days out. The gap is the length of a bus. There is no physiological path back.'}},
+  {d:20, aqi:'Dip',      color:'#C0392B', pm:10.7, lost:11.5, ann:{text:'Final training day. The runner\'s body remembers every breath. 20 days of quiet accumulation.'}},
+  {d:21, aqi:'Dip',      color:'#C0392B', pm:10.9, lost:12.8, ann:{text:'Race day. The ghost crosses the finish line first. The runner crosses 12.8 seconds later. The air did this.'}},
+];
+
+const PM_POINTS = DAYS_DATA.map((d,i) => {
+  const x = (i/20) * 220;
+  const y = 65 - ((d.pm - 3) / 8) * 55;
+  return {x, y};
+});
+
+function buildProgressTrack() {
+  const pt = document.getElementById('progressTrack');
+  DAYS_DATA.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'prog-day';
+    d.id = 'pd'+i;
+    pt.appendChild(d);
+  });
+}
+buildProgressTrack();
+
+let _ghostPath = null, _mainPath = null, _ghostLen = 0, _mainLen = 0;
+
+function getLanePaths() {
+  if (!_ghostPath) {
+    _ghostPath = document.getElementById('ghostLanePath');
+    _mainPath  = document.getElementById('mainLanePath');
+    _ghostLen  = _ghostPath.getTotalLength();
+    _mainLen   = _mainPath.getTotalLength();
+  }
+}
+
+function posOnPath(pathEl, totalLen, fraction) {
+  const f = ((fraction % 1) + 1) % 1;
+  const len = f * totalLen;
+  const pt  = pathEl.getPointAtLength(len);
+  const delta = 2;
+  const pt2   = pathEl.getPointAtLength(Math.min(len + delta, totalLen));
+  const angle = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+  return { x: pt.x, y: pt.y, angle };
+}
+
+let ghostHistory = [];
+
+function updateRace(rawProgress) {
+  const progress = Math.max(0, Math.min(1, rawProgress));
+  const stepF = progress * 20;
+  const stepI = Math.floor(stepF);
+  const stepIdx = Math.min(stepI, 20);
+  const frac = stepF - stepI;
+  const data = DAYS_DATA[stepIdx];
+  const dataNext = DAYS_DATA[Math.min(stepIdx+1, 20)];
+
+  const lostNow = data.lost + (dataNext.lost - data.lost) * frac;
+  const dayNow = data.d;
+
+  document.getElementById('hudDay').textContent = String(dayNow).padStart(2,'0');
+  document.getElementById('aqiLabel').textContent = data.aqi;
+  document.getElementById('aqiPip').style.background = data.color;
+  document.getElementById('hudTime').textContent = '+' + lostNow.toFixed(1) + 's';
+
+  const hazeAlpha = (lostNow / 12.8) * 0.38;
+  document.getElementById('raceHaze').style.background = `rgba(200,184,154,${hazeAlpha.toFixed(3)})`;
+
+  getLanePaths();
+
+  const LAPS = 6;
+  const ghostFraction = progress * LAPS;
+  const mainFraction  = Math.max(0, progress * LAPS - (lostNow / 50));
+
+  const gp = posOnPath(_mainPath, _mainLen, ghostFraction);
+  const mp = posOnPath(_mainPath, _mainLen, mainFraction);
+
+  document.getElementById('ghostRunner').setAttribute('transform',
+    `translate(${gp.x.toFixed(1)},${gp.y.toFixed(1)}) rotate(${gp.angle.toFixed(1)})`);
+  document.getElementById('mainRunner').setAttribute('transform',
+    `translate(${mp.x.toFixed(1)},${mp.y.toFixed(1)}) rotate(${mp.angle.toFixed(1)})`);
+
+  ghostHistory.push({x: gp.x, y: gp.y});
+  if (ghostHistory.length > 3) ghostHistory.shift();
+  if (lostNow > 0.5 && ghostHistory.length >= 3) {
+    const trail = document.getElementById('ghostTrail');
+    trail.setAttribute('opacity', Math.min((lostNow - 0.5) / 3, 0.8).toFixed(2));
+    ['trailDot1','trailDot2','trailDot3'].forEach((id, i) => {
+      const past = ghostHistory[Math.max(0, ghostHistory.length - 1 - i)];
+      document.getElementById(id).setAttribute('cx', past.x.toFixed(1));
+      document.getElementById(id).setAttribute('cy', past.y.toFixed(1));
+    });
+  } else {
+    document.getElementById('ghostTrail').setAttribute('opacity', '0');
+  }
+
+  if (lostNow > 1) {
+    document.getElementById('gapIndicator').classList.add('visible');
+    document.getElementById('gapMeters').textContent = '+' + Math.round(lostNow * 4.5) + 'm';
+    document.getElementById('gapLineVis').style.height = Math.min(lostNow * 8, 120) + 'px';
+  } else {
+    document.getElementById('gapIndicator').classList.remove('visible');
+  }
+
+  for (let i = 0; i <= 20; i++) {
+    const el = document.getElementById('pd'+i);
+    if (!el) continue;
+    if (i < stepIdx) el.className = 'prog-day done';
+    else if (i === stepIdx) el.className = 'prog-day current';
+    else el.className = 'prog-day';
+  }
+
+  document.getElementById('annDay').textContent = 'Day ' + dayNow;
+  document.getElementById('annText').textContent = data.ann.text;
+  document.getElementById('annCard').classList.add('visible');
+
+  if (progress > 0.1) {
+    document.getElementById('sparkWrap').classList.add('visible');
+    const pts = PM_POINTS.slice(0, stepIdx + 2).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    document.getElementById('sparkLine').setAttribute('points', pts || '0,65');
+    const cur = PM_POINTS[stepIdx];
+    if (cur) {
+      document.getElementById('sparkDot').setAttribute('cx', cur.x.toFixed(1));
+      document.getElementById('sparkDot').setAttribute('cy', cur.y.toFixed(1));
+      document.getElementById('sparkNow').setAttribute('x1', cur.x.toFixed(1));
+      document.getElementById('sparkNow').setAttribute('x2', cur.x.toFixed(1));
+    }
+  }
+}
+
+function onScroll() {
+  const raceSection = document.getElementById('race');
+  const rect = raceSection.getBoundingClientRect();
+  const raceH = raceSection.offsetHeight - window.innerHeight;
+  const scrolled = -rect.top;
+  const progress = Math.max(0, Math.min(1, scrolled / raceH));
+  (window.updateRace || updateRace)(progress);
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+updateRace(0);
+
+
+/* ════════════════════════════════════════
+   AQI → PM2.5 CONVERSION  (EPA breakpoints)
+════════════════════════════════════════ */
+// Returns PM2.5 μg/m³ from AQI integer
+function aqiToPm25(aqi) {
+  // EPA PM2.5 breakpoints
+  const bp = [
+    // [AQI_lo, AQI_hi, PM_lo, PM_hi]
+    [0,   50,  0.0,  12.0],
+    [51,  100, 12.1, 35.4],
+    [101, 150, 35.5, 55.4],
+    [151, 200, 55.5, 150.4],
+    [201, 300, 150.5, 250.4],
+    [301, 400, 250.5, 350.4],
+    [401, 500, 350.5, 500.4],
+  ];
+  aqi = Math.max(0, Math.min(500, aqi));
+  for (const [alo, ahi, plo, phi] of bp) {
+    if (aqi >= alo && aqi <= ahi) {
+      return plo + ((aqi - alo) / (ahi - alo)) * (phi - plo);
+    }
+  }
+  return 500;
+}
+
+// Returns {label, color, context} for an AQI value
+function aqiMeta(aqi) {
+  if (aqi <= 50)  return { label:'Good',                      color:'#27AE60', bg:'rgba(39,174,96,0.12)',    border:'rgba(39,174,96,0.3)',    context:'AQI 0–50 · PM2.5 ≤12 μg/m³ · Minimal health concern. Most athletes unaffected.' };
+  if (aqi <= 100) return { label:'Moderate',                  color:'#F1C40F', bg:'rgba(241,196,15,0.12)',   border:'rgba(241,196,15,0.3)',   context:'AQI 51–100 · PM2.5 12–35 μg/m³ · Unusually sensitive athletes may notice early performance effects.' };
+  if (aqi <= 150) return { label:'Unhealthy for Sensitive',   color:'#E67E22', bg:'rgba(230,126,34,0.12)',   border:'rgba(230,126,34,0.3)',   context:'AQI 101–150 · PM2.5 35–55 μg/m³ · Measurable impact on endurance athletes. Reduce outdoor intensity.' };
+  if (aqi <= 200) return { label:'Unhealthy',                 color:'#E74C3C', bg:'rgba(231,76,60,0.12)',    border:'rgba(231,76,60,0.3)',    context:'AQI 151–200 · PM2.5 55–150 μg/m³ · Significant performance loss. High respiratory and cardiovascular load.' };
+  if (aqi <= 300) return { label:'Very Unhealthy',            color:'#8E44AD', bg:'rgba(142,68,173,0.12)',   border:'rgba(142,68,173,0.3)',   context:'AQI 201–300 · PM2.5 150–250 μg/m³ · Avoid prolonged outdoor exertion. Serious health risk for all athletes.' };
+  return             { label:'Hazardous',                     color:'#8B0000', bg:'rgba(139,0,0,0.18)',      border:'rgba(139,0,0,0.4)',      context:'AQI 301–500 · PM2.5 >250 μg/m³ · Emergency conditions. Outdoor training contraindicated.' };
+}
+
+/* Live AQI indicator — updates as user types */
+function onAqiInput() {
+  const raw = parseInt(document.getElementById('calcAqi').value);
+  const pip = document.getElementById('aqiIndPip');
+  const dash = document.getElementById('aqiIndDash');
+  const lbl = document.getElementById('aqiIndLabel');
+
+  if (!raw && raw !== 0) {
+    pip.style.background = 'rgba(255,255,255,0.18)';
+    dash.textContent = '—';
+    dash.style.color = 'rgba(255,255,255,0.22)';
+    lbl.textContent = 'Enter AQI above';
+    lbl.style.color = 'rgba(255,255,255,0.22)';
+    return;
+  }
+
+  const meta = aqiMeta(Math.max(0, Math.min(500, raw)));
+  pip.style.background = meta.color;
+  dash.textContent = meta.label;
+  dash.style.color = meta.color;
+  lbl.textContent = 'AQI ' + raw;
+  lbl.style.color = 'rgba(255,255,255,0.35)';
+}
+
+/* ════════════════════════════════════════
+   CALCULATOR — main compute
+════════════════════════════════════════ */
+let personalSecondsLost = null;
+
+function parsePace(str) {
+  str = str.trim();
+  if (str.includes(':')) {
+    const [m, s] = str.split(':');
+    return (parseInt(m) || 0) * 60 + (parseInt(s) || 0);
+  }
+  return parseFloat(str) * 60;
+}
+
+function formatSec(s) {
+  if (s >= 3600) {
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = Math.round(s % 60);
+    return `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  }
+  if (s >= 60) {
+    const m = Math.floor(s / 60);
+    const sec = Math.round(s % 60);
+    return `${m}m ${sec}s`;
+  }
+  return s.toFixed(1) + 's';
+}
+
+function runCalculator() {
+  const paceStr = document.getElementById('calcPace').value;
+  const aqiRaw  = parseInt(document.getElementById('calcAqi').value);
+  const dist    = parseFloat(document.getElementById('calcDist').value);
+  const distLabel = {5:'5K', 10:'10K', 21.1:'Half Marathon', 42.2:'Marathon'}[dist] || dist + 'K';
+
+  if (!paceStr) { document.getElementById('calcPace').focus(); return; }
+
+  const paceSecPerKm = parsePace(paceStr);
+  if (!paceSecPerKm || paceSecPerKm < 90 || paceSecPerKm > 1200) {
+    document.getElementById('resultHeadline').textContent = 'Please enter a valid pace (e.g. 5:30)';
+    document.getElementById('calcResult').classList.add('visible');
+    return;
+  }
+
+  if (!aqiRaw && aqiRaw !== 0) { document.getElementById('calcAqi').focus(); return; }
+  const aqi = Math.max(0, Math.min(500, aqiRaw));
+  const pm  = aqiToPm25(aqi);
+
+  // Time lost formula: 2.56s per μg/m³ above 5.0 baseline (study reference point)
+  // Scaled by distance and by relative pace exposure (slower = longer in the air)
+  const excess = Math.max(0, pm - 5.0);
+  const baselineTime5K = 18 * 60;        // ~18min reference pace (study population)
+  const userTime5K     = paceSecPerKm * 5;
+  const exposureFactor = Math.min(userTime5K / baselineTime5K, 1.6);
+  const distFactor     = dist / 5;
+
+  const totalLost = 2.56 * excess * distFactor * exposureFactor;
+  personalSecondsLost = totalLost;
+
+  const meta = aqiMeta(aqi);
+
+  // System breakdown proportional to study values
+  const systems = {
+    pulm:   totalLost * (3.5 / 12.8),
+    cardio: totalLost * (3.2 / 12.8),
+    muscle: totalLost * (2.8 / 12.8),
+    recov:  totalLost * (2.5 / 12.8),
+  };
+
+  document.getElementById('resultHeadline').textContent =
+    `At your ${distLabel} pace with AQI ${aqi}, 21 days of exposure costs you —`;
+  document.getElementById('resultBig').textContent   = formatSec(totalLost);
+  document.getElementById('resultUnit').textContent  = `${distLabel} · +${pm.toFixed(1)} μg/m³ PM2.5 avg`;
+  document.getElementById('resPulm').textContent   = '+' + systems.pulm.toFixed(1) + 's';
+  document.getElementById('resCardio').textContent = '+' + systems.cardio.toFixed(1) + 's';
+  document.getElementById('resMuscle').textContent = '+' + systems.muscle.toFixed(1) + 's';
+  document.getElementById('resRecov').textContent  = '+' + systems.recov.toFixed(1) + 's';
+
+  // AQI strip
+  const badge = document.getElementById('resultBadge');
+  badge.style.background = meta.bg;
+  badge.style.border = '1px solid ' + meta.border;
+  document.getElementById('resultBadgePip').style.background = meta.color;
+  document.getElementById('resultBadgeText').textContent = meta.label;
+  document.getElementById('resultBadgeText').style.color = meta.color;
+  document.getElementById('resultAqiContext').textContent = meta.context;
+
+  document.getElementById('calcResult').classList.add('visible');
+
+  // Update impact card
+  document.getElementById('cardStat').textContent = formatSec(totalLost);
+  document.getElementById('cardMessage').innerHTML =
+    `"Bad air cost me ${formatSec(totalLost)} in my ${distLabel} today.<br>The air you can't see is capping your potential."`;
+  document.getElementById('shareNote').textContent =
+    `Your personal impact: ${formatSec(totalLost)} lost per ${distLabel} at AQI ${aqi}.`;
+}
+
+/* ════════════════════════════════════════
+   BREAKDOWN EXPAND
+════════════════════════════════════════ */
+function toggleBreakdown(cell) {
+  cell.classList.toggle('expanded');
+  cell.querySelector('.bc-toggle').textContent =
+    cell.classList.contains('expanded') ? '↑ collapse' : '↓ tap to expand';
+}
+
+/* ════════════════════════════════════════
+   IMPACT CARD HOVER
+════════════════════════════════════════ */
+const impactCard = document.getElementById('impactCard');
+impactCard.addEventListener('mousemove', (e) => {
+  const rect = impactCard.getBoundingClientRect();
+  impactCard.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+  impactCard.style.setProperty('--my', ((e.clientY - rect.top)  / rect.height * 100).toFixed(1) + '%');
+});
+
+/* ════════════════════════════════════════
+   SHARE
+════════════════════════════════════════ */
+function getImpactText() {
+  const msg = document.getElementById('cardMessage').innerText.replace(/"/g,'').trim();
+  return `${msg}\n\nData: Cusick et al. (2023), Scientific Reports. #OutrunAirPollution #RunningPerformance`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function copyImpactText() {
+  const text = getImpactText();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard ✓'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copied to clipboard ✓');
+  }
+}
+
+function shareToX() {
+  window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(getImpactText().split('\n')[0])}`, '_blank');
+}
+
+function shareToStrava() {
+  showToast('Link copied — paste into your Strava activity description');
+  copyImpactText();
+}
+
+/* ════════════════════════════════════════
+   CUSTOM CURSOR
+════════════════════════════════════════ */
+(function(){
+  const cur = document.getElementById('custom-cursor');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.addEventListener('mousedown', () => { cur.style.transform = 'translate(-50%,-50%) scale(0.75) rotate(-15deg)'; });
+  document.addEventListener('mouseup',   () => { cur.style.transform = 'translate(-50%,-50%)'; });
+})();
+
+/* ════════════════════════════════════════
+   PERSONALIZER
+════════════════════════════════════════ */
+function updatePers() {
+  const age     = parseInt(document.getElementById('persAge').value);
+  const train   = parseInt(document.getElementById('persTrain').value);
+  const poll    = document.getElementById('persPollution').value;
+  const loc     = document.getElementById('persLocation').value;
+
+  // Update displayed values
+  document.getElementById('persAgeVal').textContent   = age;
+  document.getElementById('persTrainVal').textContent = train;
+
+  // Update slider fills
+  const agePct   = ((age - 14) / (70 - 14)) * 100;
+  const trainPct = ((train - 1) / (7 - 1)) * 100;
+  document.getElementById('persAgeFill').style.width   = agePct + '%';
+  document.getElementById('persTrainFill').style.width = trainPct + '%';
+
+  // Pollution multiplier
+  const pollMap = { low: 0.4, moderate: 0.75, high: 1.3, hazardous: 1.8 };
+  const locMap  = { indoor: 0.35, mixed: 0.7, outdoor: 1.0 };
+
+  // Age factor: peaks around 35–45, lower for very young/very old athletes
+  const ageFactor = 1 + Math.abs(age - 38) * 0.012;
+
+  // Training exposure: more days = more cumulative exposure
+  const trainFactor = 0.5 + (train / 7) * 0.9;
+
+  const score = Math.round(
+    ageFactor * trainFactor * pollMap[poll] * locMap[loc] * 55 + 10
+  );
+
+  // Color threshold
+  const color = score < 30 ? '#27AE60' : score < 60 ? '#E67E22' : '#B22222';
+  document.getElementById('persScore').textContent  = score;
+  document.getElementById('persScore').style.color  = color;
+
+  // Description
+  const pollLabel = { low: 'low-pollution', moderate: 'moderate-pollution', high: 'high-pollution', hazardous: 'hazardous-pollution' }[poll];
+  const locLabel  = { indoor: 'mostly indoors', mixed: 'split indoors/outdoors', outdoor: 'mostly outdoors' }[loc];
+  const burden    = score < 30 ? 'a low cumulative health burden' : score < 60 ? 'a moderate cumulative health burden' : 'a high cumulative health burden';
+  document.getElementById('persDesc').textContent =
+    `A ${age}-year-old training ${train} day${train !== 1 ? 's' : ''} per week ${locLabel} in ${pollLabel} conditions carries ${burden}.`;
+}
+
+// Init on load
+updatePers();
+
+/* ════════════════════════════════════════
+   PARTICLE CANVAS (disabled — no-op)
+════════════════════════════════════════ */
+const pCanvas = document.getElementById('particleCanvas');
+const pCtx = pCanvas.getContext('2d');
+let currentPM = 3.2;
+
+function resizeCanvas() {
+  const wrap = pCanvas.parentElement;
+  pCanvas.width = wrap.offsetWidth;
+  pCanvas.height = wrap.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+// Particle animation intentionally off; canvas used for future enhancement
+
+/* ════════════════════════════════════════
+   AUDIO
+════════════════════════════════════════ */
+let audioCtx = null, audioOn = false;
+let heartbeatInterval = null, breathInterval = null;
+let currentAudioPM = 3.2;
+
+function initAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playHeartbeat(bpm) {
+  if (!audioCtx || !audioOn) return;
+  const now = audioCtx.currentTime;
+  const osc1 = audioCtx.createOscillator(), gain1 = audioCtx.createGain();
+  osc1.connect(gain1); gain1.connect(audioCtx.destination);
+  osc1.frequency.value = 55; osc1.type = 'sine';
+  gain1.gain.setValueAtTime(0, now);
+  gain1.gain.linearRampToValueAtTime(0.18, now + 0.015);
+  gain1.gain.linearRampToValueAtTime(0, now + 0.08);
+  osc1.start(now); osc1.stop(now + 0.1);
+  const osc2 = audioCtx.createOscillator(), gain2 = audioCtx.createGain();
+  osc2.connect(gain2); gain2.connect(audioCtx.destination);
+  osc2.frequency.value = 48; osc2.type = 'sine';
+  gain2.gain.setValueAtTime(0, now + 0.1);
+  gain2.gain.linearRampToValueAtTime(0.14, now + 0.115);
+  gain2.gain.linearRampToValueAtTime(0, now + 0.19);
+  osc2.start(now + 0.1); osc2.stop(now + 0.2);
+}
+
+function playBreath(pm) {
+  if (!audioCtx || !audioOn) return;
+  const now = audioCtx.currentTime;
+  const bufLen = audioCtx.sampleRate * 0.6;
+  const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * 0.3;
+  const src = audioCtx.createBufferSource();
+  src.buffer = buf;
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = pm > 8 ? 'highpass' : 'bandpass';
+  filter.frequency.value = pm > 8 ? 800 : 400;
+  const gainNode = audioCtx.createGain();
+  const breathVol = pm < 5 ? 0.04 : pm < 8 ? 0.08 : 0.14;
+  gainNode.gain.setValueAtTime(0, now);
+  gainNode.gain.linearRampToValueAtTime(breathVol, now + 0.12);
+  gainNode.gain.linearRampToValueAtTime(breathVol * 0.5, now + 0.35);
+  gainNode.gain.linearRampToValueAtTime(0, now + 0.6);
+  src.connect(filter); filter.connect(gainNode); gainNode.connect(audioCtx.destination);
+  src.start(now); src.stop(now + 0.65);
+}
+
+function startAudioLoops() {
+  stopAudioLoops();
+  function schedHeart() {
+    if (!audioOn) return;
+    const bpm = currentAudioPM < 5 ? 145 : currentAudioPM < 8 ? 162 : 178;
+    playHeartbeat(bpm);
+    heartbeatInterval = setTimeout(schedHeart, 60000 / bpm);
+  }
+  schedHeart();
+  function schedBreath() {
+    if (!audioOn) return;
+    playBreath(currentAudioPM);
+    breathInterval = setTimeout(schedBreath, currentAudioPM < 5 ? 3200 : currentAudioPM < 8 ? 2400 : 1700);
+  }
+  schedBreath();
+}
+
+function stopAudioLoops() {
+  clearTimeout(heartbeatInterval);
+  clearTimeout(breathInterval);
+}
+
+function toggleAudio() {
+  initAudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  audioOn = !audioOn;
+  const btn = document.getElementById('audio-toggle');
+  if (audioOn) { btn.classList.add('audio-on'); document.getElementById('audio-label').textContent = 'Sound On'; startAudioLoops(); }
+  else         { btn.classList.remove('audio-on'); document.getElementById('audio-label').textContent = 'Sound Off'; stopAudioLoops(); }
+}
+
+/* ════════════════════════════════════════
+   X-RAY HUD
+════════════════════════════════════════ */
+function showXray(show) { document.getElementById('xray-hud').classList.toggle('visible', show); }
+
+function updateXray(pm) {
+  const vo2  = Math.max(88, 100 - (Math.max(0, pm - 3) * 0.9));
+  const lact = Math.max(72, 100 - (Math.max(0, pm - 3) * 1.4));
+  const art  = Math.min(90, Math.max(5, (pm - 3) * 7));
+  const hr   = Math.min(95, 55 + (pm - 3) * 3.5);
+  const vc   = vo2 > 95 ? '#27AE60' : vo2 > 90 ? '#E67E22' : '#C0392B';
+  const lc   = lact > 90 ? '#27AE60' : lact > 80 ? '#E67E22' : '#C0392B';
+  const ac   = art < 20 ? '#27AE60' : art < 50 ? '#E67E22' : '#C0392B';
+  const set  = (id, w, color) => { const el = document.getElementById(id); if (el) { el.style.width = w.toFixed(0)+'%'; el.style.background = color; } };
+  set('xray-vo2', vo2, vc); set('xray-lact', lact, lc); set('xray-art', art, ac); set('xray-hr', hr, '#FAC775');
+  const el = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  el('xray-vo2-val', vo2.toFixed(0)+'%'); el('xray-lact-val', lact.toFixed(0)+'%');
+  el('xray-art-val', art < 20 ? 'Low' : art < 50 ? 'Moderate' : 'High');
+  el('xray-hr-val', Math.round(145 + (pm - 3) * 3) + ' bpm');
+  const lo = Math.max(0.15, 0.45 - (pm - 3) * 0.025);
+  const lr = Math.min(255, 39 + (pm - 3) * 16);
+  const lg = Math.max(60, 174 - (pm - 3) * 10);
+  ['xray-lung-l','xray-lung-r'].forEach(id => {
+    const e = document.getElementById(id);
+    if (e) { e.setAttribute('fill', `rgba(${lr},${lg},60,${lo})`); e.setAttribute('stroke', `rgba(${lr},${lg},60,${(lo*1.5).toFixed(2)})`); }
+  });
+}
+
+/* ════════════════════════════════════════
+   INTERACTIVE SPARKLINE
+════════════════════════════════════════ */
+function initSparkInteraction() {
+  const svg = document.getElementById('sparkSvg');
+  if (!svg) return;
+  const tooltip = document.getElementById('spark-tooltip');
+  const hoverLine = document.getElementById('sparkHoverLine');
+  const hoverDot  = document.getElementById('sparkHoverDot');
+
+  svg.addEventListener('mousemove', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const svgX = ((e.clientX - rect.left) / rect.width) * 220;
+    const dayIdx = Math.round(Math.max(0, Math.min(1, svgX / 220)) * 20);
+    const d = DAYS_DATA[dayIdx]; const pt = PM_POINTS[dayIdx];
+    if (!d || !pt) return;
+    hoverLine.setAttribute('x1', pt.x.toFixed(1)); hoverLine.setAttribute('x2', pt.x.toFixed(1));
+    hoverLine.setAttribute('stroke', 'rgba(255,255,255,0.4)');
+    hoverDot.setAttribute('cx', pt.x.toFixed(1)); hoverDot.setAttribute('cy', pt.y.toFixed(1));
+    hoverDot.setAttribute('fill', d.color); hoverDot.setAttribute('stroke', d.color);
+    tooltip.textContent = `Day ${d.d} · PM2.5 ${d.pm} μg/m³ · AQI ${d.aqi} · −${d.lost.toFixed(1)}s`;
+    tooltip.classList.add('show');
+    tooltip.style.left = Math.min(e.clientX - rect.left, rect.width - 200) + 'px';
+    tooltip.style.top  = '-28px';
+  });
+
+  svg.addEventListener('mouseleave', () => {
+    tooltip.classList.remove('show');
+    hoverLine.setAttribute('stroke', 'rgba(255,255,255,0)');
+    hoverDot.setAttribute('fill', 'rgba(255,255,255,0)');
+    hoverDot.setAttribute('stroke', 'rgba(255,255,255,0)');
+  });
+
+  svg.addEventListener('click', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const dayFrac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const raceSection = document.getElementById('race');
+    const raceH = raceSection.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: raceSection.offsetTop + dayFrac * raceH, behavior: 'smooth' });
+    updateRace(dayFrac);
+  });
+}
+
+setTimeout(initSparkInteraction, 500);
+
+/* ════════════════════════════════════════
+   AUGMENTED updateRace (drives x-ray + audio PM)
+════════════════════════════════════════ */
+const _innerUpdate = updateRace;
+window.updateRace = function(rawProgress) {
+  _innerUpdate(rawProgress);
+  const progress = Math.max(0, Math.min(1, rawProgress));
+  const stepIdx  = Math.min(Math.floor(progress * 20), 20);
+  const frac     = (progress * 20) - Math.floor(progress * 20);
+  const data     = DAYS_DATA[stepIdx];
+  const dataNext = DAYS_DATA[Math.min(stepIdx + 1, 20)];
+  const pm = data.pm + (dataNext.pm - data.pm) * frac;
+  currentPM = pm; currentAudioPM = pm;
+  updateXray(pm);
+};
+</script>
+</body>
+</html>
